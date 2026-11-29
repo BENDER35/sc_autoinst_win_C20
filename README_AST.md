@@ -1,0 +1,54 @@
+# Autoinstalador de aplicaciones (Linux → Windows)
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+> Documentación en castellán, inglés y bable/asturianu.
+
+## Descripción
+
+Instalador automáticu pa Windows 10/11 que reproduce, con equivalentes nativos, l’ software instalado en un equipo Ubuntu 26.04.1. Antes de instalar, inspecciona les particiones, calcula cuántos GB caben y descarta lo que non cabe.
+
+## Ficheros principales
+
+- `Install-Apps.ps1`
+
+
+## Requisitos
+
+- Git y un terminal con Bash (Linux, macOS o WSL).
+- Python 3 o PowerShell, según el script.
+- Permisos d’execución: `chmod +x *.sh`.
+
+## Instalación
+
+```bash
+git clone https://github.com/BENDER35/sc_autoinst_win_C20.git
+cd sc_autoinst_win_C20
+chmod +x *.sh scripts/*.sh 2>/dev/null || true
+```
+
+## Usu
+
+```bash
+.\Install-Apps.ps1 -ListOnly
+.\Install-Apps.ps1 -DryRun
+.\Install-Apps.ps1 -Yes -ReportPath .\informe.json
+.\Install-Apps.ps1 -Drive D: -Category Navegacion,Multimedia -Yes
+.\Install-Apps.ps1 -Force -ExcludeId winrar,edge -Manager scoop
+.\Install-Apps.ps1 -DryRun -SkipSpaceCheck
+```
+
+Usa siempres `--help` pa ver les opciones reales.
+
+## Espeyu automáticu
+
+Sincronización bidireccional GitHub ↔ GitLab con GitHub Actions y GitLab CI. Los tokens guárden(se) como secretos (`GITLAB_TOKEN` en GitHub, `GH_TOKEN` en GitLab).
+
+- GitHub: `BENDER35/sc_autoinst_win_C20`
+- GitLab: `BENDER_5000/sc_autoinst_win_C20`
+
+Pa forzar una sincronización manual, executa `scripts/mirror-to-gitlab.sh` o `scripts/mirror-to-github.sh`.
+
+## Llicencia
+
+Mira el ficheru `LICENSE` del repositoriu.
