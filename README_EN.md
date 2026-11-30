@@ -81,3 +81,17 @@ export GH_TOKEN="your-github-token"
 ```
 
 - The original `.sh` scripts also work in Termux. If a tool needs a desktop environment, use `proot-distro install ubuntu`.
+
+## Other computers on the local network
+
+Yes. The `remote/` folder adds a controller to deploy the installer to other
+Windows hosts on the LAN and collect their reports:
+
+- **Discover hosts:** `pwsh ./remote/Deploy-Remote.ps1 -Discover -Subnet 192.168.1`
+- **Pull mode (no credentials):** `python3 remote/Start-PackageServer.py`, then run
+  the printed command on each Windows host.
+- **SSH mode:** `pwsh ./remote/Deploy-Remote.ps1 -Method ssh -Apply`
+- **WinRM mode:** `pwsh ./remote/Deploy-Remote.ps1 -Method winrm -Apply`
+
+Full guide (ES/EN/AST), example inventory and troubleshooting:
+[docs/REMOTE-DEPLOYMENT.md](docs/REMOTE-DEPLOYMENT.md).

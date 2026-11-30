@@ -143,6 +143,20 @@ El script devuelve `0` si no hay fallos y `2` si alguna instalación falló.
 
 MIT. Ver [LICENSE](LICENSE).
 
+## Otros equipos de la red local
+
+Sí. La carpeta `remote/` añade un controlador para desplegar el instalador en
+otros Windows de la LAN y recoger sus informes:
+
+- **Descubrir equipos:** `pwsh ./remote/Deploy-Remote.ps1 -Discover -Subnet 192.168.1`
+- **Modo pull (sin credenciales):** `python3 remote/Start-PackageServer.py` y ejecutar
+  el comando que imprime en cada Windows.
+- **Modo SSH:** `pwsh ./remote/Deploy-Remote.ps1 -Method ssh -Apply`
+- **Modo WinRM:** `pwsh ./remote/Deploy-Remote.ps1 -Method winrm -Apply`
+
+Guía completa (ES/EN/AST), inventario de ejemplo y solución de problemas:
+[docs/REMOTE-DEPLOYMENT.md](docs/REMOTE-DEPLOYMENT.md).
+
 ## Uso en Windows
 
 - **WSL2 (recomendado):** `wsl --install`, después abre Ubuntu y ejecuta los scripts `.sh` como en Linux.

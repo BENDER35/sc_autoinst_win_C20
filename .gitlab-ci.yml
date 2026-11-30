@@ -18,6 +18,11 @@ validate-catalog:
     - test -f docs/GUIA-DIDACTICA-ES.md
     - test -f docs/GUIDE-EN.md
     - test -f docs/GUIDA-DIDACTICA-AST.md
+    - test -f docs/REMOTE-DEPLOYMENT.md
+    - test -f remote/Deploy-Remote.ps1
+    - test -f remote/Bootstrap-Remote.ps1
+    - test -f remote/Start-PackageServer.py
+    - jq -e '.targets | length > 0' remote/remote-inventory.example.json
 
 mirror-to-github:
   stage: mirror

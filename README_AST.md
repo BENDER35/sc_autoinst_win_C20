@@ -81,3 +81,17 @@ export GH_TOKEN="el-to-token-de-github"
 ```
 
 - Los scripts `.sh` orixinales tamién funcionen en Termux. Si una ferramienta rique escritoriu, usa `proot-distro install ubuntu`.
+
+## Otros equipos de la rede llocal
+
+Sí. La carpeta `remote/` amiesta un controlador pa desplegar l'instalador n'otros
+Windows de la rede llocal y recoyer los informes:
+
+- **Descubrir equipos:** `pwsh ./remote/Deploy-Remote.ps1 -Discover -Subnet 192.168.1`
+- **Mou pull (sin credenciales):** `python3 remote/Start-PackageServer.py` y executar
+  el comandu qu'amuesa en cada Windows.
+- **Mou SSH:** `pwsh ./remote/Deploy-Remote.ps1 -Method ssh -Apply`
+- **Mou WinRM:** `pwsh ./remote/Deploy-Remote.ps1 -Method winrm -Apply`
+
+Guía completa (ES/EN/AST), inventariu d'exemplu y solución de problemes:
+[docs/REMOTE-DEPLOYMENT.md](docs/REMOTE-DEPLOYMENT.md).

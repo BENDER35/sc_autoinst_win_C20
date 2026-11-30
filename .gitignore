@@ -1,0 +1,18 @@
+# Secretos locales (nunca subir)
+remote/remote-inventory.json
+remote/reports/
+*.secret
+.env
+
+# Artefactos
+dist/
+__pycache__/
+*.pyc
+*.zip
+*.log
+informe.json
+informe.log
+
+# Sistema
+.DS_Store
+Thumbs.db

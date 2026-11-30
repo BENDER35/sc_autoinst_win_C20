@@ -1,0 +1,30 @@
+{
+  "defaults": {
+    "method": "auto",
+    "remoteWorkDir": "C:\\ProgramData\\AutoInstall"
+  },
+  "targets": [
+    {
+      "name": "PC-SALON",
+      "host": "192.168.1.50",
+      "method": "auto",
+      "username": "Administrador",
+      "passwordEnv": "PC_SALON_PASS",
+      "installArgs": ["-DryRun"]
+    },
+    {
+      "name": "PC-OFICINA",
+      "host": "192.168.1.51",
+      "method": "ssh",
+      "sshUser": "admin",
+      "sshKey": "~/.ssh/id_ed25519",
+      "installArgs": ["-Yes"]
+    },
+    {
+      "name": "PC-SIN-CREDENCIALES",
+      "host": "192.168.1.52",
+      "method": "pull",
+      "installArgs": ["-DryRun"]
+    }
+  ]
+}

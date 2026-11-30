@@ -24,12 +24,21 @@ jobs:
 
       - name: Comprobar documentacion
         run: |
-          for f in README.md LICENSE docs/GUIA-DIDACTICA-ES.md docs/GUIDE-EN.md docs/GUIDA-DIDACTICA-AST.md docs/MIRROR.md; do
+          for f in README.md LICENSE docs/GUIA-DIDACTICA-ES.md docs/GUIDE-EN.md docs/GUIDA-DIDACTICA-AST.md docs/MIRROR.md docs/REMOTE-DEPLOYMENT.md remote/Deploy-Remote.ps1 remote/Bootstrap-Remote.ps1 remote/Start-PackageServer.py; do
             test -s "$f" || { echo "Falta $f" >&2; exit 1; }
           done
+          jq -e '.targets | length > 0' remote/remote-inventory.example.json
 
-      - name: Comprobar sintaxis basica de PowerShell
+      - name: Validar sintaxis de PowerShell
+        shell: pwsh
         run: |
-          grep -q '^param(' Install-Apps.ps1
-          grep -q 'Get-CimInstance' Install-Apps.ps1
-          grep -q 'winget' Install-Apps.ps1
+          $files = @('Install-Apps.ps1', 'remote/Deploy-Remote.ps1', 'remote/Bootstrap-Remote.ps1')
+          foreach ($f in $files) {
+            $tokens = $null; $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $f), [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              $errors | ForEach-Object { Write-Host ("{0}: {1}" -f $f, $_.Message) }
+              exit 1
+            }
+          }
+          Write-Host "PowerShell OK"

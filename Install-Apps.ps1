@@ -47,6 +47,9 @@
 .PARAMETER ReportPath
     Ruta del informe JSON. Por defecto no se escribe informe.
 
+.PARAMETER ReportUploadUrl
+    URL opcional a la que enviar el informe por POST (servidor de la LAN).
+
 .EXAMPLE
     .\Install-Apps.ps1 -DryRun
     Muestra que se instalaria y si cabe en la unidad C:.
@@ -72,7 +75,8 @@ param(
     [switch]$Yes,
     [switch]$SkipSpaceCheck,
     [ValidateRange(0, 1024)][int]$ReserveGB = 10,
-    [string]$ReportPath
+    [string]$ReportPath,
+    [string]$ReportUploadUrl
 )
 
 Set-StrictMode -Version Latest
@@ -489,6 +493,22 @@ if ($ReportPath) {
     $report | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $jsonPath -Encoding UTF8
     Write-Log ("Informe: {0}" -f $jsonPath) 'OK'
     Write-Log ("Logs: {0}" -f $logDir)
+
+    if ($ReportUploadUrl) {
+        try {
+            $body = Get-Content -LiteralPath $jsonPath -Raw -Encoding UTF8
+            $machine = if ($env:COMPUTERNAME) { $env:COMPUTERNAME } else { [Environment]::MachineName }
+            $headers = @{
+                'X-Computer-Name' = $machine
+                'X-Report-Kind'   = 'autoinstall'
+            }
+            $null = Invoke-RestMethod -Method Post -Uri $ReportUploadUrl -Body $body `
+                        -ContentType 'application/json' -Headers $headers -TimeoutSec 30
+            Write-Log ("Informe enviado a {0}" -f $ReportUploadUrl) 'OK'
+        } catch {
+            Write-Log ("No se pudo enviar el informe a {0}: {1}" -f $ReportUploadUrl, $_.Exception.Message) 'WARN'
+        }
+    }
 }
 
 $failed = 0
