@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: mirror-to-gitlab
+  group: mirror-github-to-gitlab
   cancel-in-progress: false
 
 jobs:

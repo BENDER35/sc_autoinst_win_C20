@@ -497,13 +497,14 @@ if ($ReportPath) {
     if ($ReportUploadUrl) {
         try {
             $body = Get-Content -LiteralPath $jsonPath -Raw -Encoding UTF8
+            $bytes = [Text.Encoding]::UTF8.GetBytes($body)
             $machine = if ($env:COMPUTERNAME) { $env:COMPUTERNAME } else { [Environment]::MachineName }
             $headers = @{
                 'X-Computer-Name' = $machine
                 'X-Report-Kind'   = 'autoinstall'
             }
-            $null = Invoke-RestMethod -Method Post -Uri $ReportUploadUrl -Body $body `
-                        -ContentType 'application/json' -Headers $headers -TimeoutSec 30
+            $null = Invoke-RestMethod -Method Post -Uri $ReportUploadUrl -Body $bytes `
+                        -ContentType 'application/json; charset=utf-8' -Headers $headers -TimeoutSec 30
             Write-Log ("Informe enviado a {0}" -f $ReportUploadUrl) 'OK'
         } catch {
             Write-Log ("No se pudo enviar el informe a {0}: {1}" -f $ReportUploadUrl, $_.Exception.Message) 'WARN'

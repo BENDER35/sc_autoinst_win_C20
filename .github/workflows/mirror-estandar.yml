@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: mirror-estandar-${{ github.repository }}
+  group: mirror-github-to-gitlab
   cancel-in-progress: false
 
 jobs:
