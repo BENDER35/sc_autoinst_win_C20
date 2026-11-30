@@ -173,6 +173,24 @@ function Get-DetectedSubnet {
     return '192.168.1'
 }
 
+function Get-NeighborIPv4 {
+    param([string]$Prefix)
+    $ips = @()
+    try {
+        if ($env:OS -eq 'Windows_NT') {
+            $ips = Get-NetNeighbor -AddressFamily IPv4 -ErrorAction Stop |
+                   Where-Object { $_.State -in @('Reachable', 'Stale', 'Delay', 'Probe', 'Permanent') } |
+                   Select-Object -ExpandProperty IPAddress
+        } else {
+            $out = & ip -4 neigh show 2>$null
+            foreach ($line in $out) {
+                if ($line -match '^(\d+\.\d+\.\d+\.\d+)\s' -and $line -notmatch '\b(FAILED|INCOMPLETE)\b') { $ips += $Matches[1] }
+            }
+        }
+    } catch { }
+    return @($ips | Where-Object { $_ -like "$Prefix.*" } | Sort-Object -Unique)
+}
+
 function Invoke-Discovery {
     param([string]$BaseSubnet)
     if ($BaseSubnet -match '/') {
@@ -195,6 +213,11 @@ function Invoke-Discovery {
         } catch { }
     }
     Write-Log ("Equipos que responden a ping: {0}" -f $alive.Count) 'OK'
+    $neighbors = Get-NeighborIPv4 -Prefix $prefix
+    if ($neighbors.Count -gt 0) {
+        $alive = @(($alive + $neighbors) | Sort-Object -Unique)
+        Write-Log ("Vecinos ARP en la subred: {0} (total a probar: {1})" -f $neighbors.Count, $alive.Count)
+    }
     $probes = @()
     foreach ($ip in $alive) { $probes += Get-Probe -Target $ip }
     return $probes

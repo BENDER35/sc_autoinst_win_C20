@@ -78,3 +78,10 @@ Para más contexto: Instalador automático para Windows 10/11 que reproduce, con
 2. Clona el repositorio y entra en él: `git clone <url> && cd <repo>`.
 3. Para sincronizar espejos desde el móvil, define `GITLAB_TOKEN` o `GH_TOKEN` y ejecuta `scripts/mirror-to-gitlab.termux.sh` o `scripts/mirror-to-github.termux.sh`.
 4. Verifica con `git status`, `git ls-remote` y comprobando que los cambios aparecen en la otra plataforma.
+
+## Apéndice: otros equipos de la red local
+
+1. Descubre candidatos: `pwsh ./remote/Deploy-Remote.ps1 -Discover -Subnet 192.168.1`.
+2. Sin credenciales, arranca el servidor: `python3 remote/Start-PackageServer.py` y ejecuta el comando que imprime en cada Windows.
+3. Con credenciales, copia `remote/remote-inventory.example.json` a `remote/remote-inventory.json`, rellena los equipos y prueba `pwsh ./remote/Deploy-Remote.ps1 -PlanOnly` antes de `-Apply`.
+4. Los informes quedan en `remote/reports/`. Guía completa: [REMOTE-DEPLOYMENT.md](docs/REMOTE-DEPLOYMENT.md).

@@ -22,7 +22,8 @@ de menos a más privilegios:
 pwsh ./remote/Deploy-Remote.ps1 -Discover -Subnet 192.168.1
 ```
 
-Hace ping a `.1-254` y prueba los puertos 22 (SSH), 445 (SMB), 5985/5986 (WinRM).
+Hace ping a `.1-254`, añade los vecinos de la tabla ARP (equipos que no responden a
+ping pero están en la red) y prueba los puertos 22 (SSH), 445 (SMB), 5985/5986 (WinRM).
 Salida de ejemplo:
 
 ```
