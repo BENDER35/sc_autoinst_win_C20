@@ -85,3 +85,11 @@ Para más contexto: Instalador automático para Windows 10/11 que reproduce, con
 2. Sin credenciales, arranca el servidor: `python3 remote/Start-PackageServer.py` y ejecuta el comando que imprime en cada Windows.
 3. Con credenciales, copia `remote/remote-inventory.example.json` a `remote/remote-inventory.json`, rellena los equipos y prueba `pwsh ./remote/Deploy-Remote.ps1 -PlanOnly` antes de `-Apply`.
 4. Los informes quedan en `remote/reports/`. Guía completa: [REMOTE-DEPLOYMENT.md](docs/REMOTE-DEPLOYMENT.md).
+
+
+## Apéndice: versión Windows (.NET)
+
+1. Instala el SDK de .NET 10 y abre PowerShell en `dotnet/MirrorNet`.
+2. Compila con `dotnet publish -c Release -r win-x64 --self-contained false`.
+3. Define `GITLAB_TOKEN` o `GH_TOKEN` y ejecuta `MirrorNet.exe --to=gitlab` o `--to=github`.
+4. El programa comprueba cada código de salida de `git` y avisa si falla algo.

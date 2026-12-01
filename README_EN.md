@@ -95,3 +95,19 @@ Windows hosts on the LAN and collect their reports:
 
 Full guide (ES/EN/AST), example inventory and troubleshooting:
 [docs/REMOTE-DEPLOYMENT.md](docs/REMOTE-DEPLOYMENT.md).
+
+
+## Windows (.NET) version
+
+The mirror is also implemented in C#/.NET 10 under `dotnet/MirrorNet`:
+
+```powershell
+cd dotnet\MirrorNet
+dotnet publish -c Release -r win-x64 --self-contained false
+$env:GITLAB_TOKEN = "your-gitlab-token"
+.\bin\Release\net10.0\win-x64\publish\MirrorNet.exe --to=gitlab
+$env:GH_TOKEN = "your-github-token"
+.\bin\Release\net10.0\win-x64\publish\MirrorNet.exe --to=github
+```
+
+Target repositories are preconfigured in `mirror.json`; you can also pass `--repo=owner/name.git`.

@@ -95,3 +95,19 @@ Windows de la rede llocal y recoyer los informes:
 
 Guía completa (ES/EN/AST), inventariu d'exemplu y solución de problemes:
 [docs/REMOTE-DEPLOYMENT.md](docs/REMOTE-DEPLOYMENT.md).
+
+
+## Versión de Windows (.NET)
+
+L’espeyu tamién ta implementáu en C#/.NET 10 en `dotnet/MirrorNet`:
+
+```powershell
+cd dotnet\MirrorNet
+dotnet publish -c Release -r win-x64 --self-contained false
+$env:GITLAB_TOKEN = "el-to-token-de-gitlab"
+.\bin\Release\net10.0\win-x64\publish\MirrorNet.exe --to=gitlab
+$env:GH_TOKEN = "el-to-token-de-github"
+.\bin\Release\net10.0\win-x64\publish\MirrorNet.exe --to=github
+```
+
+Los repositorios de destino vienen configuraos en `mirror.json`; tamién puedes indicar `--repo=owner/name.git`.
