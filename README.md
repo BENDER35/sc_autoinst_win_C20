@@ -1,4 +1,9 @@
-# Autoinstalador de aplicaciones (Linux → Windows)
+# Mirror Status
+- GitHub: https://github.com/BENDER35/sc_autoinst_win_C20
+- GitLab: https://gitlab.com/BENDER_5000/sc_autoinst_win_C20
+
+This project is mirrored between GitHub and GitLab for backup and accessibility.
+
 
 Instalador automático para **Windows 10/11** que reproduce, con equivalentes nativos,
 el software instalado en un equipo Ubuntu 26.04.1. Antes de instalar, inspecciona las
